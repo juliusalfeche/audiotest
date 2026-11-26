@@ -46,10 +46,6 @@ audiotest/
 
 All colors are defined once at the top of `assets/css/style.css`.
 
-## Updating
-
-When you change any file, also change the version in `sw.js` (`CACHE_NAME = 'audio-test-v6'` → `'audio-test-v7'`), so installed copies refresh.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
