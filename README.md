@@ -46,16 +46,6 @@ audiotest/
 
 All colors are defined once at the top of `assets/css/style.css`.
 
-## Run it locally
-
-Service workers need a web server (not just double-clicking the file). From this folder:
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
-
 ## Updating
 
 When you change any file, also change the version in `sw.js` (`CACHE_NAME = 'audio-test-v6'` → `'audio-test-v7'`), so installed copies refresh.
