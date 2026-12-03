@@ -1,0 +1,153 @@
+/* Left or Right? Flat, minimal, dark. Same palette and components as QuakesPH and the portfolio.
+   One accent colour (red). No shadows or gradients. */
+
+:root {
+    --bg: #121212;
+    --surface: #1a1a1a;
+    --surface-2: #212121;
+    --surface-3: #2c2c2c;
+    --text: #dddddd;
+    --heading: #ffffff;
+    --muted: #9f9f9f;
+    --border: #2a2a2a;
+    --accent: #d32f2f;
+    --accent-bright: #f26a66;   /* for small marks and focus rings on dark tiles */
+    --on-accent: #ffffff;
+    --radius: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+a { color: inherit; }
+h1, h2 { margin: 0; color: var(--heading); line-height: 1.2; letter-spacing: -0.02em; }
+[hidden] { display: none !important; }
+kbd { padding: 0.1rem 0.45rem; border-radius: 6px; background: var(--surface-3); color: var(--heading); font: inherit; font-size: 0.8rem; }
+
+:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* ---------- header (same as QuakesPH) ---------- */
+.top { text-align: center; padding: 36px 20px 8px; }
+.brand { display: inline-flex; align-items: center; gap: 14px; }
+.brand h1 { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 800; }
+.tagline { margin: 8px 0 0; color: var(--muted); font-size: 1.05rem; }
+.live { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+.live__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+/* while a tone plays the dot lights up solid */
+body:has(#status[data-state="playing"]) .live__dot { animation: none; background: var(--accent-bright); }
+body:has(#status[data-state="playing"]) #status { color: var(--heading); }
+
+/* the logo's waves light up on the side that is playing */
+.mark { height: 52px; width: auto; overflow: visible; }
+.mark__band { fill: none; stroke: var(--text); stroke-width: 28; stroke-linecap: round; }
+.mark__cup { fill: var(--text); }
+.mark__pad { fill: var(--accent); }
+.wave { fill: none; stroke: var(--accent); stroke-width: 16; stroke-linecap: round; opacity: 0.55; transition: opacity 0.2s ease, stroke 0.2s ease; }
+.mark[data-playing="left"] .wave--left, .mark[data-playing="right"] .wave--right, .mark[data-playing="both"] .wave {
+    opacity: 1; stroke: var(--accent-bright); animation: wave-thump 0.5s ease-out;
+}
+@keyframes wave-thump { 0% { stroke-width: 16; } 35% { stroke-width: 26; } 100% { stroke-width: 16; } }
+
+/* ---------- layout ---------- */
+.page { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 20px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- info tiles (same as QuakesPH) ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 16px 18px; border-radius: var(--radius); background: var(--surface); }
+.stat__label { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.stat__value { color: var(--heading); font-size: clamp(1.15rem, 4.8vw, 2.1rem); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.stat__sub { color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+
+/* ---------- the three tiles ---------- */
+.controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.controls button {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    min-height: clamp(150px, 28vw, 210px); padding: 16px;
+    border: 0; border-radius: var(--radius);
+    background: var(--surface); color: var(--text);
+    font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.glyph { font-size: clamp(2.75rem, 9vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.name { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+@media (hover: hover) {
+    .controls button:not(.active):not(:disabled):hover { background: var(--surface-2); }
+}
+.controls button.active { background: var(--accent); color: var(--on-accent); }
+.controls button.active .name { color: var(--on-accent); }
+.controls button:disabled { opacity: 0.35; cursor: not-allowed; }
+.controls button:focus-visible { outline-offset: 3px; border-radius: var(--radius); }
+
+/* sound-wave rings spread out of the tile that is playing */
+.controls button::before, .controls button::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 45%; aspect-ratio: 1;
+    border: 2px solid var(--on-accent); border-radius: 50%; opacity: 0; pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.3);
+}
+.controls button.active::before { animation: tile-ripple 0.7s ease-out; }
+.controls button.active::after { animation: tile-ripple 0.7s ease-out 0.15s; }
+@keyframes tile-ripple { 0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.3); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); } }
+
+.hint { margin: 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+@media (hover: none) { .hint { display: none; } }
+
+/* ---------- help card ---------- */
+.help { padding: 20px 22px 22px; border-radius: var(--radius); background: var(--surface); }
+.help h2 { margin-bottom: 12px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+.help ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.help li { position: relative; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+.help li::before { content: ""; position: absolute; left: 0.1rem; top: 0.65em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+.help strong { color: var(--heading); }
+
+/* ---------- footer (same as QuakesPH) ---------- */
+.foot { padding: 28px 20px calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--muted); font-size: 0.85rem; }
+.foot p { margin: 0 0 6px; }
+.foot b { color: var(--text); }
+.foot__small { max-width: 640px; margin-inline: auto !important; font-size: 0.8rem; }
+.foot__links { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.foot__links a { display: inline-flex; padding: 8px; border-radius: 8px; color: var(--muted); }
+.foot__links a:hover, .foot a:hover { color: var(--text); }
+
+/* ---------- things ease in when the page opens ---------- */
+.reveal { opacity: 0; animation: rise 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.16s; } .d3 { animation-delay: 0.24s; } .d4 { animation-delay: 0.32s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+    .top { padding-top: 28px; }
+    .page { padding: 16px 14px 32px; }
+    .stats { gap: 8px; }
+    .stat { padding: 12px; }
+    .stat__sub { font-size: 0.78rem; }
+    .controls { grid-template-columns: 1fr 1fr; grid-template-areas: "left right" "both both"; }
+    #test-left { grid-area: left; }
+    #test-right { grid-area: right; }
+    #test-center { grid-area: both; min-height: 110px; }
+}
+
+/* ---------- reduced motion: no movement, but soft fades and colour changes stay ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .reveal { animation: fade 0.5s ease forwards; }
+    .controls button::before, .controls button::after { display: none; }
+    .mark[data-playing] .wave { animation: none; }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
