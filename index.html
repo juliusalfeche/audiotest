@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#121212">
+
+    <title>Left or Right? Headphone &amp; Speaker Test</title>
+    <meta name="description" content="A free, simple tool to check that the left and right channels of your headphones or speakers work and are not swapped. Plays a short, quiet tone. Works offline.">
+    <meta name="author" content="Julius Alfeche">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://juliusalfeche.github.io/audiotest/">
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+
+    <meta property="og:site_name" content="Left or Right?">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Left or Right? Headphone &amp; Speaker Test">
+    <meta property="og:description" content="Check that the left and right sides of your headphones or speakers work. A short, quiet tone. Free and works offline.">
+    <meta property="og:url" content="https://juliusalfeche.github.io/audiotest/">
+    <meta property="og:image" content="https://juliusalfeche.github.io/audiotest/assets/images/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Left or Right? A headphone and speaker test">
+    <meta property="og:locale" content="en_PH">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Left or Right? Headphone &amp; Speaker Test">
+    <meta name="twitter:description" content="Check that the left and right sides of your headphones or speakers work. Free and works offline.">
+    <meta name="twitter:image" content="https://juliusalfeche.github.io/audiotest/assets/images/og-cover.png">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Left or Right?",
+            "url": "https://juliusalfeche.github.io/audiotest/",
+            "description": "A free tool to check that the left and right channels of your headphones or speakers work and are not swapped.",
+            "applicationCategory": "UtilityApplication",
+            "operatingSystem": "Any",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PHP" },
+            "author": { "@type": "Person", "name": "Julius Alfeche", "url": "https://juliusalfeche.com/" },
+            "sameAs": ["https://github.com/juliusalfeche/audiotest"]
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#tiles">Skip to the test buttons</a>
+
+    <header class="top">
+        <div class="brand reveal">
+            <!-- The logo is inline so its sound waves can light up on the side that is playing. -->
+            <svg class="mark" id="mark" viewBox="28 112 456 288" width="82" height="52" role="img" aria-label="Headphones" focusable="false" data-playing="none">
+                <path class="mark__band" d="M136 292V256A120 120 0 0 1 376 256V292"/>
+                <rect class="mark__cup" x="100" y="268" width="68" height="124" rx="30"/>
+                <rect class="mark__cup" x="344" y="268" width="68" height="124" rx="30"/>
+                <rect class="mark__pad" x="124" y="296" width="20" height="68" rx="10"/>
+                <rect class="mark__pad" x="368" y="296" width="20" height="68" rx="10"/>
+                <g class="wave wave--left"><path d="M76 304A38 38 0 0 0 76 356"/><path d="M52 280A64 64 0 0 0 52 380"/></g>
+                <g class="wave wave--right"><path d="M436 304A38 38 0 0 1 436 356"/><path d="M460 280A64 64 0 0 1 460 380"/></g>
+            </svg>
+            <h1>Left or Right?</h1>
+        </div>
+        <p class="tagline reveal d1">Tap a side. You should hear a short tone in that ear only.</p>
+        <p class="live reveal d2"><span class="live__dot" aria-hidden="true"></span><span id="status" role="status" aria-live="polite" data-state="idle">Ready</span></p>
+    </header>
+
+    <main class="page">
+        <section class="stats reveal d2" aria-label="About the test tone">
+            <div class="stat"><span class="stat__label">Tone</span><strong class="stat__value" id="fact-tone">440 Hz</strong><span class="stat__sub">a steady beep</span></div>
+            <div class="stat"><span class="stat__label">Volume</span><strong class="stat__value" id="fact-volume">20%</strong><span class="stat__sub">low, to protect your ears</span></div>
+            <div class="stat"><span class="stat__label">Length</span><strong class="stat__value" id="fact-length">0.5 s</strong><span class="stat__sub">one short burst</span></div>
+        </section>
+
+        <div class="controls reveal d3" id="tiles" role="group" aria-label="Choose which side to test">
+            <button type="button" id="test-left" data-pan="-1" data-label="left">
+                <span class="glyph" aria-hidden="true">L</span>
+                <span class="name">Left</span>
+            </button>
+            <button type="button" id="test-center" data-pan="0" data-label="both">
+                <span class="glyph" aria-hidden="true">L+R</span>
+                <span class="name">Both</span>
+            </button>
+            <button type="button" id="test-right" data-pan="1" data-label="right">
+                <span class="glyph" aria-hidden="true">R</span>
+                <span class="name">Right</span>
+            </button>
+        </div>
+        <p class="hint reveal d3">On a computer you can also press the <kbd>&larr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> keys.</p>
+
+        <section class="help reveal d4" aria-labelledby="help-title">
+            <h2 id="help-title">Not what you expected?</h2>
+            <ul>
+                <li><strong>On the wrong side?</strong> Flip your headphones around, or check the left/right balance in your device&rsquo;s sound settings.</li>
+                <li><strong>In both ears?</strong> Your device may be set to mono audio. Turn that off in its accessibility settings.</li>
+                <li><strong>Hearing nothing?</strong> Check the volume and make sure the right sound output is selected.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <div class="foot__links">
+            <a href="https://github.com/juliusalfeche/audiotest" target="_blank" rel="noopener noreferrer" aria-label="Left or Right? on GitHub">
+                <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            </a>
+        </div>
+        <p>&copy; <span id="copyright-years">2025</span> <b>Left or Right?</b> &middot; Made by <a href="https://juliusalfeche.com/" target="_blank" rel="noopener noreferrer">Julius Alfeche</a></p>
+        <p class="foot__small">The tone is made inside your browser. Nothing is recorded or sent anywhere.</p>
+    </footer>
+</body>
+</html>
