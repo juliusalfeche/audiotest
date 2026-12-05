@@ -28,7 +28,7 @@ Pressing the active button again stops the tone early.
 ```
 audiotest/
 ├── index.html          the page
-├── sw.js               service worker (offline support); must stay in the root
+├── sw.js               service worker
 ├── manifest.json       app install info
 ├── assets/
 │   ├── css/style.css   styling and the color palette
@@ -38,37 +38,6 @@ audiotest/
 ├── LICENSE
 └── README.md
 ```
-
-## Colors
-
-| Use | Color |
-|---|---|
-| Accent (pressed tile) | `#d32f2f` (small marks and focus rings `#f26a66`) |
-| Page background | `#121212` |
-| Tiles | `#1a1a1a` (hover `#212121`) |
-| Text / muted text | `#dddddd` / `#9f9f9f` |
-
-These are the same colors used by QuakesPH and the portfolio.
-
-All colors are defined once at the top of `assets/css/style.css`.
-
-## Run it locally
-
-The offline mode needs a web server (not just double-clicking the file). From this folder:
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
-
-## Updating
-
-When you change any file, also change the version in `sw.js` (`CACHE_NAME = 'audio-test-v7'` → `'audio-test-v8'`), so installed copies refresh.
-
-## Credits
-
-Made by [Julius Alfeche](https://juliusalfeche.com/). Part of a small family of tools with [QuakesPH](https://github.com/juliusalfeche/quakesph) and the [portfolio](https://github.com/juliusalfeche/resume).
 
 ## License
 
