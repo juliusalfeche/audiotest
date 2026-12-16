@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#121212">
 
     <title>Left or Right? Headphone &amp; Speaker Test</title>
-    <meta name="description" content="A free, simple tool to check that the left and right channels of your headphones or speakers work and are not swapped. Plays a short, quiet tone. Works offline.">
+    <meta name="description" content="A free, simple tool to check that the left and right channels of your headphones or speakers work and are not swapped. Adjustable tone, volume and length. Works offline.">
     <meta name="author" content="Julius Alfeche">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://juliusalfeche.github.io/audiotest/">
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Left or Right?">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Left or Right? Headphone &amp; Speaker Test">
-    <meta property="og:description" content="Check that the left and right sides of your headphones or speakers work. A short, quiet tone. Free and works offline.">
+    <meta property="og:description" content="Check that the left and right sides of your headphones or speakers work. Adjustable tone, volume and length. Free and works offline.">
     <meta property="og:url" content="https://juliusalfeche.github.io/audiotest/">
     <meta property="og:image" content="https://juliusalfeche.github.io/audiotest/assets/images/og-cover.png">
     <meta property="og:image:width" content="1200">
@@ -68,15 +68,30 @@
             </svg>
             <h1>Left or Right?</h1>
         </div>
-        <p class="tagline reveal d1">Tap a side. You should hear a short tone in that ear only.</p>
+        <p class="tagline reveal d1">Tap a side. You should hear the tone in that ear only.</p>
         <p class="live reveal d2"><span class="live__dot" aria-hidden="true"></span><span id="status" role="status" aria-live="polite" data-state="idle">Ready</span></p>
     </header>
 
     <main class="page">
-        <section class="stats reveal d2" aria-label="About the test tone">
-            <div class="stat"><span class="stat__label">Tone</span><strong class="stat__value" id="fact-tone">440 Hz</strong><span class="stat__sub">a steady beep</span></div>
-            <div class="stat"><span class="stat__label">Volume</span><strong class="stat__value" id="fact-volume">20%</strong><span class="stat__sub">low, to protect your ears</span></div>
-            <div class="stat"><span class="stat__label">Length</span><strong class="stat__value" id="fact-length">0.5 s</strong><span class="stat__sub">one short burst</span></div>
+        <section class="settings reveal d2" aria-label="Test tone settings">
+            <div class="setting">
+                <label class="setting__label" for="set-tone">Tone</label>
+                <output class="setting__value" id="fact-tone" for="set-tone">440 Hz</output>
+                <input class="setting__slider" type="range" id="set-tone" min="0" max="6" step="1" value="2" aria-describedby="desc-tone" autocomplete="off">
+                <span class="setting__desc" id="desc-tone">A steady beep</span>
+            </div>
+            <div class="setting">
+                <label class="setting__label" for="set-volume">Volume</label>
+                <output class="setting__value" id="fact-volume" for="set-volume">20%</output>
+                <input class="setting__slider" type="range" id="set-volume" min="0" max="4" step="1" value="0" aria-describedby="desc-volume" autocomplete="off">
+                <span class="setting__desc" id="desc-volume">Low, to protect your ears</span>
+            </div>
+            <div class="setting">
+                <label class="setting__label" for="set-length">Length</label>
+                <output class="setting__value" id="fact-length" for="set-length">0.5 s</output>
+                <input class="setting__slider" type="range" id="set-length" min="0" max="5" step="1" value="0" aria-describedby="desc-length" autocomplete="off">
+                <span class="setting__desc" id="desc-length">One short burst</span>
+            </div>
         </section>
 
         <div class="controls reveal d3" id="tiles" role="group" aria-label="Choose which side to test">

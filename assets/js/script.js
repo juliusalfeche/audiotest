@@ -1,10 +1,40 @@
 'use strict';
 
 /* --- Settings --- */
-const FREQUENCY_HZ = 440;   // pitch of the test tone
-const TONE_MS = 500;        // how long the tone plays
-const VOLUME = 0.2;         // 0 to 1. Kept low so it is safe on headphones.
+// Each slider steps through one of these lists. "start" is the default position.
+const SETTINGS = {
+    tone: { start: 2, format: (v) => v + ' Hz', levels: [
+        [220, 'A low hum'],
+        [330, 'A soft, mellow tone'],
+        [440, 'A steady beep'],
+        [550, 'A brighter beep'],
+        [660, 'A clear, high beep'],
+        [880, 'A sharp, high beep'],
+        [1000, 'The standard test pitch, quite piercing']
+    ] },
+    volume: { start: 0, format: (v) => v + '%', levels: [
+        [20, 'Low, to protect your ears'],
+        [40, 'Moderate, for quiet devices'],
+        [60, 'Loud, take care with headphones'],
+        [80, 'Very loud, lower your device volume first'],
+        [100, 'Maximum, can be uncomfortable or harmful in headphones']
+    ] },
+    length: { start: 0, format: (v) => v + ' s', levels: [
+        [0.5, 'One short burst'],
+        [1, 'A one-second beep'],
+        [1.5, 'A slightly longer beep'],
+        [2, 'Enough time to notice the side'],
+        [2.5, 'A long tone'],
+        [3, 'The longest, for checking balance']
+    ] }
+};
 const FADE_S = 0.03;        // short fade in/out so there are no clicks
+
+// The value currently chosen on a slider.
+function setting(name) {
+    const slider = document.getElementById('set-' + name);
+    return SETTINGS[name].levels[Number(slider.value)][0];
+}
 
 /* --- State --- */
 let audioContext = null;
@@ -95,7 +125,7 @@ async function startTone(panValue, button) {
 
     const oscillator = ctx.createOscillator();
     oscillator.type = 'sine';
-    oscillator.frequency.value = FREQUENCY_HZ;
+    oscillator.frequency.value = setting('tone');
 
     const gain = ctx.createGain();
     const panner = ctx.createStereoPanner();
@@ -108,7 +138,7 @@ async function startTone(panValue, button) {
 
     const now = ctx.currentTime;
     gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(VOLUME, now + FADE_S);
+    gain.gain.linearRampToValueAtTime(setting('volume') / 100, now + FADE_S);
     oscillator.start(now);
 
     current = { ctx, oscillator, gain, panner };
@@ -117,7 +147,7 @@ async function startTone(panValue, button) {
     say('Playing ' + button.dataset.label, 'playing');
 
     clearTimeout(stopTimer);
-    stopTimer = setTimeout(stopTone, TONE_MS);
+    stopTimer = setTimeout(stopTone, setting('length') * 1000);
 }
 
 /* --- Wire up the page --- */
@@ -130,6 +160,8 @@ document.querySelector('.controls').addEventListener('click', (event) => {
 // Keyboard: left arrow = left, down arrow = both, right arrow = right.
 const KEYS = { ArrowLeft: 'test-left', ArrowDown: 'test-center', ArrowRight: 'test-right' };
 document.addEventListener('keydown', (event) => {
+    // Arrow keys move a focused slider instead of playing a tone.
+    if (event.target.matches('input')) return;
     const id = KEYS[event.key];
     if (!id || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const button = document.getElementById(id);
@@ -138,10 +170,20 @@ document.addEventListener('keydown', (event) => {
     startTone(Number(button.dataset.pan), button);
 });
 
-// The info tiles read their numbers from the settings above, so they can never be out of date.
-document.getElementById('fact-tone').textContent = FREQUENCY_HZ + ' Hz';
-document.getElementById('fact-volume').textContent = Math.round(VOLUME * 100) + '%';
-document.getElementById('fact-length').textContent = (TONE_MS / 1000) + ' s';
+// Sliders: show the value and description of the chosen level.
+for (const [name, { start, format, levels }] of Object.entries(SETTINGS)) {
+    const slider = document.getElementById('set-' + name);
+    const update = () => {
+        const [value, description] = levels[Number(slider.value)];
+        document.getElementById('fact-' + name).textContent = format(value);
+        document.getElementById('desc-' + name).textContent = description;
+        slider.setAttribute('aria-valuetext', format(value));
+    };
+    slider.max = levels.length - 1;
+    slider.value = start;   // always open on the defaults
+    slider.addEventListener('input', update);
+    update();
+}
 
 // Copyright years: "2025" in the first year, then "2025–2026", "2025–2027", ... automatically.
 const START_YEAR = 2025;
